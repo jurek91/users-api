@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      API_READ_TOKEN: ${API_READ_TOKEN:?API_READ_TOKEN is required}
+      API_WRITE_TOKEN: ${API_WRITE_TOKEN:?API_WRITE_TOKEN is required}
+    volumes:
+      - sqlite_data:/rails/storage
+
+volumes:
+  sqlite_data:
